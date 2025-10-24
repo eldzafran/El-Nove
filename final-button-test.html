@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Button Test - El Move</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-primary text-white">
+    <div class="container py-5">
+        <h1 class="text-center mb-5">🎯 Final Button Test - El Move</h1>
+        
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="alert alert-success">
+                    <h4>✅ Semua Tombol Sudah Diperbaiki!</h4>
+                    <p>Berikut adalah perbaikan yang telah dilakukan:</p>
+                    <ul>
+                        <li><strong>CSS Universal Fix:</strong> Semua tombol dipaksa untuk bisa diklik</li>
+                        <li><strong>JavaScript Enhancement:</strong> Event listeners komprehensif</li>
+                        <li><strong>Visual Feedback:</strong> Animasi klik untuk konfirmasi</li>
+                        <li><strong>Debug Tools:</strong> Console logging untuk troubleshooting</li>
+                    </ul>
+                </div>
+                
+                <!-- Test All Button Types -->
+                <div class="card bg-transparent border-0 mb-4">
+                    <div class="card-body">
+                        <h3>🧪 Test Semua Jenis Tombol</h3>
+                        
+                        <!-- Primary Buttons -->
+                        <div class="mb-3">
+                            <h5>Primary Buttons:</h5>
+                            <button class="btn btn-primary me-2" onclick="testButton('Primary Button')">Primary</button>
+                            <button class="btn btn-light me-2" onclick="testButton('Light Button')">Light</button>
+                            <button class="btn btn-outline-light me-2" onclick="testButton('Outline Light')">Outline</button>
+                        </div>
+                        
+                        <!-- Tracking Form Buttons -->
+                        <div class="mb-3">
+                            <h5>Tracking Form Buttons:</h5>
+                            <button class="btn btn-light btn-lg px-4 tracking-btn me-2" onclick="testButton('Tracking Button')">
+                                <i class="bi bi-search me-2"></i>Lacak Sekarang
+                            </button>
+                            <button class="btn btn-outline-light btn-lg me-2" onclick="testButton('Scan QR')">
+                                <i class="bi bi-camera me-2"></i>Scan QR
+                            </button>
+                        </div>
+                        
+                        <!-- Quick Access Buttons -->
+                        <div class="mb-3">
+                            <h5>Quick Access Buttons:</h5>
+                            <div class="quick-access">
+                                <button class="btn btn-outline-light btn-sm me-2" onclick="testButton('TEST123')">TEST123</button>
+                                <button class="btn btn-outline-light btn-sm me-2" onclick="testButton('DEMO456')">DEMO456</button>
+                                <button class="btn btn-outline-light btn-sm me-2" onclick="testButton('AB123456789ID')">AB123456789ID</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Notification Buttons -->
+                        <div class="mb-3">
+                            <h5>Notification Buttons:</h5>
+                            <button class="btn btn-success me-2" onclick="testButton('Push Notification')">Push Notification</button>
+                            <button class="btn btn-info me-2" onclick="testButton('Email Updates')">Email Updates</button>
+                            <button class="btn btn-warning me-2" onclick="testButton('WhatsApp Bot')">WhatsApp Bot</button>
+                        </div>
+                        
+                        <!-- Tool Buttons -->
+                        <div class="mb-3">
+                            <h5>Tool Buttons:</h5>
+                            <button class="btn btn-dark me-2" onclick="testButton('Calculator')">Calculator</button>
+                            <button class="btn btn-outline-primary me-2" onclick="testButton('QR Generator')">QR Generator</button>
+                        </div>
+                        
+                        <!-- Dashboard Buttons -->
+                        <div class="mb-3">
+                            <h5>Dashboard Buttons:</h5>
+                            <button class="btn btn-primary me-2" onclick="testButton('Mulai Tracking')">Mulai Tracking</button>
+                            <button class="btn btn-outline-primary me-2" onclick="testButton('Pelajari Lebih')">Pelajari Lebih</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Test Results -->
+                <div class="card bg-transparent border-0">
+                    <div class="card-body">
+                        <h3>📊 Test Results</h3>
+                        <div id="testResults" class="alert alert-info">
+                            <p><strong>Klik tombol di atas untuk test functionality</strong></p>
+                            <div id="clickLog"></div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>🔧 Debug Tools:</h5>
+                                <button class="btn btn-sm btn-outline-warning me-2" onclick="runButtonDebug()">Run Debug</button>
+                                <button class="btn btn-sm btn-outline-success me-2" onclick="fixAllButtons()">Fix All Buttons</button>
+                                <button class="btn btn-sm btn-outline-info" onclick="clearLog()">Clear Log</button>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>📈 Statistics:</h5>
+                                <div id="stats">
+                                    <p>Total Clicks: <span id="clickCount">0</span></p>
+                                    <p>Buttons Fixed: <span id="fixedCount">0</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        let clickCount = 0;
+        let fixedCount = 0;
+        
+        function testButton(buttonName) {
+            clickCount++;
+            const log = document.getElementById('clickLog');
+            log.innerHTML += `<div class="mb-1">✅ ${clickCount}. ${buttonName} - CLICKED SUCCESSFULLY</div>`;
+            document.getElementById('clickCount').textContent = clickCount;
+            console.log(`✅ Button clicked: ${buttonName}`);
+            
+            // Show success toast
+            showToast(`Button "${buttonName}" berfungsi dengan baik!`, 'success');
+        }
+        
+        function runButtonDebug() {
+            console.log('🔍 Running button debug...');
+            debugElementStates();
+            showToast('Debug information tersedia di console (F12)', 'info');
+        }
+        
+        function fixAllButtons() {
+            console.log('🔧 Running comprehensive button fix...');
+            const count = fixAllButtons();
+            fixedCount = count;
+            document.getElementById('fixedCount').textContent = count;
+            showToast(`${count} tombol telah diperbaiki!`, 'success');
+        }
+        
+        function clearLog() {
+            document.getElementById('clickLog').innerHTML = '';
+            clickCount = 0;
+            document.getElementById('clickCount').textContent = '0';
+        }
+        
+        // Auto-run fixes on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Final Button Test Page Loaded');
+            
+            // Run comprehensive button fix
+            setTimeout(() => {
+                const count = fixAllButtons();
+                fixedCount = count;
+                document.getElementById('fixedCount').textContent = count;
+                console.log(`✅ ${count} buttons fixed on page load`);
+            }, 1000);
+            
+            // Run debug
+            setTimeout(() => {
+                debugElementStates();
+            }, 1500);
+        });
+        
+        // Make functions available globally
+        window.testButton = testButton;
+        window.runButtonDebug = runButtonDebug;
+        window.fixAllButtons = fixAllButtons;
+        window.clearLog = clearLog;
+    </script>
+</body>
+</html>

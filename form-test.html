@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Test - El Move</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-primary text-white">
+    <div class="container py-5">
+        <h1 class="text-center mb-5">Form Test - El Move</h1>
+        
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card bg-transparent border-0">
+                    <div class="card-body">
+                        <h3 class="mb-4">Test Form yang Sudah Diperbaiki</h3>
+                        
+                        <!-- Fixed Tracking Form -->
+                        <div class="tracking-form-container mb-4">
+                            <form class="tracking-form" id="trackingForm">
+                                <div class="mb-3">
+                                    <label for="trackingNumber" class="form-label text-white">
+                                        <i class="bi bi-upc-scan me-2"></i>Nomor Resi
+                                    </label>
+                                    <input type="text" class="form-control form-control-lg" id="trackingNumber" 
+                                           placeholder="Masukkan nomor resi" aria-label="Nomor resi" required>
+                                </div>
+                                
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                                    <button class="btn btn-light btn-lg px-4 tracking-btn" type="submit">
+                                        <i class="bi bi-search me-2"></i>Lacak Sekarang
+                                        <span class="btn-loading d-none">
+                                            <span class="spinner-border spinner-border-sm me-2"></span>Mencari...
+                                        </span>
+                                    </button>
+                                    
+                                    <button class="btn btn-outline-light btn-lg" type="button" id="scanBtn">
+                                        <i class="bi bi-camera me-2"></i>Scan QR
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Quick Access Buttons -->
+                        <div class="mt-4">
+                            <h5 class="mb-3">Akses Cepat:</h5>
+                            <div class="quick-access d-flex flex-wrap gap-2">
+                                <button class="btn btn-outline-light btn-sm" type="button">TEST123</button>
+                                <button class="btn btn-outline-light btn-sm" type="button">DEMO456</button>
+                                <button class="btn btn-outline-light btn-sm" type="button">AB123456789ID</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Test Results -->
+                        <div class="mt-5">
+                            <h5>Test Results:</h5>
+                            <div id="testResults" class="alert alert-info">
+                                <p><strong>Masalah yang sudah diperbaiki:</strong></p>
+                                <ul>
+                                    <li>✅ Tabrakan teks di input field - SOLVED</li>
+                                    <li>✅ Tombol tidak bisa diklik - SOLVED</li>
+                                    <li>✅ Form layout dan spacing - IMPROVED</li>
+                                    <li>✅ CSS styling untuk form - ENHANCED</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Debug Info -->
+                        <div class="mt-4">
+                            <h5>Debug Information:</h5>
+                            <div id="debugInfo" class="alert alert-warning">
+                                <p>Buka Developer Tools (F12) untuk melihat debug logs</p>
+                                <button class="btn btn-sm btn-outline-warning" onclick="debugElementStates()">Run Debug</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Test form functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🧪 Form Test Page Loaded');
+            
+            // Test form submission
+            const form = document.getElementById('trackingForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const trackingNumber = document.getElementById('trackingNumber').value.trim();
+                    console.log('Form submitted with:', trackingNumber);
+                    
+                    if (trackingNumber) {
+                        alert('Form berfungsi! Nomor resi: ' + trackingNumber);
+                        // Redirect to tracking page
+                        window.location.href = `tracking.html?resi=${encodeURIComponent(trackingNumber)}`;
+                    } else {
+                        alert('Masukkan nomor resi terlebih dahulu!');
+                    }
+                });
+            }
+            
+            // Test scan button
+            const scanBtn = document.getElementById('scanBtn');
+            if (scanBtn) {
+                scanBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Scan QR button clicked');
+                    alert('Scan QR button berfungsi!');
+                });
+            }
+            
+            // Test quick access buttons
+            const quickBtns = document.querySelectorAll('.quick-access .btn');
+            quickBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const trackingNumber = this.textContent.trim();
+                    console.log('Quick access clicked:', trackingNumber);
+                    
+                    // Fill the input
+                    document.getElementById('trackingNumber').value = trackingNumber;
+                    alert('Quick access berfungsi! Nomor: ' + trackingNumber);
+                });
+            });
+            
+            // Run debug after a short delay
+            setTimeout(() => {
+                debugElementStates();
+            }, 1000);
+        });
+        
+        // Make debug function available globally
+        window.debugElementStates = debugElementStates;
+    </script>
+</body>
+</html>

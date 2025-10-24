@@ -1,0 +1,318 @@
+[
+  {
+    "tracking_number": "AB123456789ID",
+    "courier": "KirimCepat",
+    "sender": "PT Kirim Cepat",
+    "sender_address": "Jl. Industri No. 123, Jakarta Utara",
+    "receiver": "Budi Santoso",
+    "destination": "Surabaya, Jawa Timur",
+    "eta": "2024-12-27T15:00:00",
+    "status": "Out for delivery",
+    "history": [
+      {
+        "datetime": "2024-12-20T08:30:00",
+        "location": "Jakarta",
+        "status": "Paket diterima di gudang pengirim"
+      },
+      {
+        "datetime": "2024-12-20T14:15:00",
+        "location": "Jakarta",
+        "status": "Paket diproses untuk pengiriman"
+      },
+      {
+        "datetime": "2024-12-21T09:20:00",
+        "location": "Jakarta",
+        "status": "Paket keluar dari gudang pengirim"
+      },
+      {
+        "datetime": "2024-12-21T16:45:00",
+        "location": "Cirebon",
+        "status": "Paket transit di hub Cirebon"
+      },
+      {
+        "datetime": "2024-12-22T11:30:00",
+        "location": "Cirebon",
+        "status": "Paket keluar dari hub Cirebon"
+      },
+      {
+        "datetime": "2024-12-23T08:15:00",
+        "location": "Surabaya",
+        "status": "Paket tiba di hub Surabaya"
+      },
+      {
+        "datetime": "2024-12-23T13:40:00",
+        "location": "Surabaya",
+        "status": "Paket sedang disortir untuk pengiriman"
+      },
+      {
+        "datetime": "2024-12-24T09:20:00",
+        "location": "Surabaya",
+        "status": "Paket keluar untuk pengiriman ke alamat tujuan"
+      }
+    ]
+  },
+  {
+    "tracking_number": "DEMO456",
+    "courier": "El Move Express",
+    "sender": "Toko Online El Move",
+    "sender_address": "Jl. Digital No. 456, Jakarta Pusat",
+    "receiver": "Siti Aminah",
+    "destination": "Surabaya, Jawa Timur",
+    "eta": "2024-12-26T14:00:00",
+    "status": "Delivered",
+    "history": [
+      {
+        "datetime": "2024-12-18T10:00:00",
+        "location": "Jakarta",
+        "status": "Paket diterima dari pengirim"
+      },
+      {
+        "datetime": "2024-12-18T15:30:00",
+        "location": "Jakarta",
+        "status": "Paket diproses untuk pengiriman"
+      },
+      {
+        "datetime": "2024-12-19T08:45:00",
+        "location": "Jakarta",
+        "status": "Paket transit di hub Jakarta"
+      },
+      {
+        "datetime": "2024-12-19T14:20:00",
+        "location": "Jakarta",
+        "status": "Paket keluar dari hub Jakarta"
+      },
+      {
+        "datetime": "2024-12-20T11:15:00",
+        "location": "Surabaya",
+        "status": "Paket tiba di hub Surabaya"
+      },
+      {
+        "datetime": "2024-12-20T16:30:00",
+        "location": "Surabaya",
+        "status": "Paket keluar untuk pengiriman"
+      },
+      {
+        "datetime": "2024-12-21T09:45:00",
+        "location": "Surabaya",
+        "status": "Paket berhasil dikirim ke penerima"
+      }
+    ]
+  },
+  {
+    "tracking_number": "TEST123",
+    "courier": "El Move Express",
+    "sender": "PT El Move Indonesia",
+    "sender_address": "Jl. Teknologi No. 123, Jakarta Selatan",
+    "receiver": "Ahmad Wijaya",
+    "destination": "Bandung, Jawa Barat",
+    "eta": "2024-12-28T16:00:00",
+    "status": "Dalam perjalanan",
+    "history": [
+      {
+        "datetime": "2024-12-22T09:00:00",
+        "location": "Jakarta",
+        "status": "Paket diterima di gudang"
+      },
+      {
+        "datetime": "2024-12-22T14:30:00",
+        "location": "Jakarta",
+        "status": "Paket diproses untuk pengiriman"
+      },
+      {
+        "datetime": "2024-12-23T07:45:00",
+        "location": "Jakarta",
+        "status": "Paket keluar dari gudang"
+      },
+      {
+        "datetime": "2024-12-23T12:20:00",
+        "location": "Bogor",
+        "status": "Paket transit di hub Bogor"
+      },
+      {
+        "datetime": "2024-12-24T08:15:00",
+        "location": "Bogor",
+        "status": "Paket keluar dari hub Bogor menuju Bandung"
+      }
+    ]
+  },
+  {
+    "tracking_number": "GH789123456ID",
+    "courier": "FastTrack",
+    "sender": "PT Global Express",
+    "sender_address": "Jl. Sudirman No. 789, Medan",
+    "receiver": "Maria Sari",
+    "destination": "Palembang, Sumatera Selatan",
+    "eta": "2024-12-26T14:30:00",
+    "status": "Di kota tujuan",
+    "history": [
+      {
+        "datetime": "2024-12-19T11:30:00",
+        "location": "Medan",
+        "status": "Paket diterima dari pengirim"
+      },
+      {
+        "datetime": "2024-12-19T16:45:00",
+        "location": "Medan",
+        "status": "Paket diproses untuk pengiriman"
+      },
+      {
+        "datetime": "2024-12-20T08:20:00",
+        "location": "Medan",
+        "status": "Paket keluar dari gudang"
+      },
+      {
+        "datetime": "2024-12-20T15:30:00",
+        "location": "Pekanbaru",
+        "status": "Paket transit di hub Pekanbaru"
+      },
+      {
+        "datetime": "2024-12-21T09:15:00",
+        "location": "Pekanbaru",
+        "status": "Paket keluar dari hub Pekanbaru"
+      },
+      {
+        "datetime": "2024-12-22T12:45:00",
+        "location": "Palembang",
+        "status": "Paket tiba di hub Palembang"
+      },
+      {
+        "datetime": "2024-12-23T10:30:00",
+        "location": "Palembang",
+        "status": "Paket sedang disortir untuk pengiriman lokal"
+      }
+    ]
+  },
+  {
+    "tracking_number": "IJ321654987ID",
+    "courier": "QuickSend",
+    "sender": "Toko Elektronik XYZ",
+    "sender_address": "Jl. Thamrin No. 321, Jakarta Pusat",
+    "receiver": "Rudi Hartono",
+    "destination": "Makassar, Sulawesi Selatan",
+    "eta": "2024-12-29T11:00:00",
+    "status": "Di gudang",
+    "history": [
+      {
+        "datetime": "2024-12-24T13:20:00",
+        "location": "Jakarta",
+        "status": "Paket diterima di gudang pengirim"
+      },
+      {
+        "datetime": "2024-12-24T17:45:00",
+        "location": "Jakarta",
+        "status": "Paket diproses untuk pengiriman"
+      },
+      {
+        "datetime": "2024-12-25T08:30:00",
+        "location": "Jakarta",
+        "status": "Paket sedang disortir untuk pengiriman ke Sulawesi"
+      }
+    ]
+  },
+  {
+    "tracking_number": "KL654321987ID",
+    "courier": "ReliablePost",
+    "sender": "PT Teknologi Maju",
+    "sender_address": "Jl. HR Rasuna Said No. 654, Jakarta Selatan",
+    "receiver": "Lisa Putri",
+    "destination": "Denpasar, Bali",
+    "eta": "2024-12-30T13:15:00",
+    "status": "Order created",
+    "history": [
+      {
+        "datetime": "2024-12-25T10:15:00",
+        "location": "Jakarta",
+        "status": "Pesanan dibuat dan paket diterima"
+      },
+      {
+        "datetime": "2024-12-25T14:30:00",
+        "location": "Jakarta",
+        "status": "Paket sedang diproses untuk pengiriman"
+      }
+    ]
+  },
+  {
+    "tracking_number": "MN987654321ID",
+    "courier": "UltraFast",
+    "sender": "CV Sukses Mandiri",
+    "sender_address": "Jl. Diponegoro No. 987, Malang",
+    "receiver": "Dedi Kurniawan",
+    "destination": "Solo, Jawa Tengah",
+    "eta": "2024-12-27T10:30:00",
+    "status": "Out for delivery",
+    "history": [
+      {
+        "datetime": "2024-12-21T08:45:00",
+        "location": "Malang",
+        "status": "Paket diterima dari pengirim"
+      },
+      {
+        "datetime": "2024-12-21T13:20:00",
+        "location": "Malang",
+        "status": "Paket diproses untuk pengiriman"
+      },
+      {
+        "datetime": "2024-12-22T07:30:00",
+        "location": "Malang",
+        "status": "Paket keluar dari gudang"
+      },
+      {
+        "datetime": "2024-12-22T12:15:00",
+        "location": "Surabaya",
+        "status": "Paket transit di hub Surabaya"
+      },
+      {
+        "datetime": "2024-12-23T09:45:00",
+        "location": "Surabaya",
+        "status": "Paket keluar dari hub Surabaya"
+      },
+      {
+        "datetime": "2024-12-24T11:20:00",
+        "location": "Solo",
+        "status": "Paket tiba di hub Solo"
+      },
+      {
+        "datetime": "2024-12-24T15:30:00",
+        "location": "Solo",
+        "status": "Paket keluar untuk pengiriman ke alamat tujuan"
+      }
+    ]
+  },
+  {
+    "tracking_number": "OP147258369ID",
+    "courier": "MegaExpress",
+    "sender": "Toko Fashion Trendy",
+    "sender_address": "Jl. Pahlawan No. 147, Pontianak",
+    "receiver": "Sari Dewi",
+    "destination": "Balikpapan, Kalimantan Timur",
+    "eta": "2024-12-31T15:45:00",
+    "status": "Dalam perjalanan",
+    "history": [
+      {
+        "datetime": "2024-12-23T09:30:00",
+        "location": "Pontianak",
+        "status": "Paket diterima di gudang"
+      },
+      {
+        "datetime": "2024-12-23T14:15:00",
+        "location": "Pontianak",
+        "status": "Paket diproses untuk pengiriman"
+      },
+      {
+        "datetime": "2024-12-24T08:20:00",
+        "location": "Pontianak",
+        "status": "Paket keluar dari gudang"
+      },
+      {
+        "datetime": "2024-12-24T16:45:00",
+        "location": "Samarinda",
+        "status": "Paket transit di hub Samarinda"
+      },
+      {
+        "datetime": "2024-12-25T10:30:00",
+        "location": "Samarinda",
+        "status": "Paket keluar dari hub Samarinda menuju Balikpapan"
+      }
+    ]
+  }
+]

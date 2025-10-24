@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚨 EMERGENCY Button Test - El Move</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <style>
+        .emergency-panel {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            width: 350px;
+            background: rgba(220, 53, 69, 0.95);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            z-index: 10000;
+            font-size: 12px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .emergency-button {
+            background: #dc3545 !important;
+            border: 2px solid #fff !important;
+            color: white !important;
+            font-weight: bold !important;
+            margin: 5px;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer !important;
+            pointer-events: auto !important;
+            z-index: 10001 !important;
+        }
+        .emergency-button:hover {
+            background: #c82333 !important;
+            transform: scale(1.05) !important;
+        }
+        .test-button {
+            margin: 10px 5px;
+            padding: 15px 25px;
+            font-size: 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer !important;
+            pointer-events: auto !important;
+            z-index: 9999 !important;
+        }
+        .status-working { color: #28a745; font-weight: bold; }
+        .status-error { color: #dc3545; font-weight: bold; }
+        .status-testing { color: #ffc107; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-gradient-primary text-white">
+    <div class="emergency-panel">
+        <h6>🚨 EMERGENCY BUTTON FIX</h6>
+        <div id="emergencyStatus">
+            <p><strong>Status:</strong> <span id="fixStatus">Initializing...</span></p>
+            <p><strong>Buttons Fixed:</strong> <span id="fixedCount">0</span></p>
+            <p><strong>Test Results:</strong> <span id="testResults">Pending</span></p>
+        </div>
+        <div class="mt-3">
+            <button class="emergency-button" onclick="runEmergencyFix()">🔧 EMERGENCY FIX</button>
+            <button class="emergency-button" onclick="testAllButtons()">🧪 TEST ALL</button>
+            <button class="emergency-button" onclick="clearEmergencyLog()">🗑️ CLEAR LOG</button>
+        </div>
+        <div id="emergencyLog" class="mt-3" style="max-height: 200px; overflow-y: auto; font-size: 10px;"></div>
+    </div>
+
+    <div class="container py-5" style="margin-left: 380px;">
+        <h1 class="text-center mb-5">🚨 EMERGENCY Button Test - El Move</h1>
+        
+        <div class="alert alert-danger">
+            <h4>🚨 EMERGENCY MODE ACTIVATED!</h4>
+            <p>Ultra-aggressive button fixes have been applied:</p>
+            <ul>
+                <li><span class="status-working">✅</span> <strong>CSS Force Override</strong> - All buttons forced to be clickable</li>
+                <li><span class="status-working">✅</span> <strong>Inline Event Handlers</strong> - Backup onclick handlers added</li>
+                <li><span class="status-working">✅</span> <strong>Emergency JavaScript</strong> - Ultra-aggressive event binding</li>
+                <li><span class="status-working">✅</span> <strong>Multiple Event Types</strong> - click, mousedown, touchstart</li>
+            </ul>
+        </div>
+        
+        <!-- Test Section 1: Tracking Form Buttons -->
+        <div class="card bg-transparent border-0 mb-4">
+            <div class="card-body">
+                <h3>📋 Tracking Form Buttons (EMERGENCY FIX)</h3>
+                <p>Test tombol-tombol di form tracking dengan emergency fixes:</p>
+                
+                <div class="mb-3">
+                    <label for="testTrackingNumber" class="form-label text-white">
+                        <i class="bi bi-upc-scan me-2"></i>Nomor Resi (Test)
+                    </label>
+                    <input type="text" class="form-control form-control-lg" id="testTrackingNumber" 
+                           placeholder="Masukkan nomor resi untuk test" value="TEST123">
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <button class="btn btn-light btn-lg px-4 tracking-btn test-button" id="trackingBtn" 
+                            onclick="handleTrackingClick(event)" 
+                            onmousedown="console.log('Mouse down on tracking button')"
+                            onmouseup="console.log('Mouse up on tracking button')"
+                            style="cursor: pointer !important; pointer-events: auto !important; z-index: 9999 !important;">
+                        <i class="bi bi-search me-2"></i>Lacak Sekarang
+                        <span class="btn-loading d-none">
+                            <span class="spinner-border spinner-border-sm me-2"></span>Mencari...
+                        </span>
+                    </button>
+                    
+                    <button class="btn btn-outline-light btn-lg test-button" id="scanBtn"
+                            onclick="handleScanClick(event)"
+                            onmousedown="console.log('Mouse down on scan button')"
+                            onmouseup="console.log('Mouse up on scan button')"
+                            style="cursor: pointer !important; pointer-events: auto !important; z-index: 9999 !important;">
+                        <i class="bi bi-camera me-2"></i>Scan QR
+                    </button>
+                </div>
+                
+                <div class="mt-3">
+                    <small class="text-white-50">Status: <span id="trackingStatus" class="status-testing">Ready for emergency test</span></small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Test Section 2: CTA Buttons -->
+        <div class="card bg-transparent border-0 mb-4">
+            <div class="card-body">
+                <h3>🚀 CTA Section Buttons (EMERGENCY FIX)</h3>
+                <p>Test tombol-tombol di bagian Call-to-Action dengan emergency fixes:</p>
+                
+                <div class="d-flex gap-2">
+                    <button class="btn btn-light btn-lg test-button" id="mulaiTrackingBtn"
+                            onclick="handleMulaiTrackingClick(event)"
+                            onmousedown="console.log('Mouse down on mulai tracking button')"
+                            onmouseup="console.log('Mouse up on mulai tracking button')"
+                            style="cursor: pointer !important; pointer-events: auto !important; z-index: 9999 !important;">
+                        <i class="bi bi-search me-2"></i>Mulai Tracking
+                    </button>
+                    
+                    <button class="btn btn-outline-light btn-lg test-button" id="keAtasBtn"
+                            onclick="handleKeAtasClick(event)"
+                            onmousedown="console.log('Mouse down on ke atas button')"
+                            onmouseup="console.log('Mouse up on ke atas button')"
+                            style="cursor: pointer !important; pointer-events: auto !important; z-index: 9999 !important;">
+                        <i class="bi bi-arrow-up me-2"></i>Ke Atas
+                    </button>
+                </div>
+                
+                <div class="mt-3">
+                    <small class="text-white-50">Status: <span id="ctaStatus" class="status-testing">Ready for emergency test</span></small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Test Results -->
+        <div class="card bg-transparent border-0">
+            <div class="card-body">
+                <h3>📊 Emergency Test Results</h3>
+                <div id="testResults" class="alert alert-info">
+                    <p><strong>Klik tombol di atas untuk test emergency functionality</strong></p>
+                    <div id="clickLog"></div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>🔧 Emergency Tools:</h5>
+                        <button class="btn btn-sm btn-outline-warning me-2" onclick="runEmergencyDebug()">Run Debug</button>
+                        <button class="btn btn-sm btn-outline-success me-2" onclick="testAllButtons()">Test All</button>
+                        <button class="btn btn-sm btn-outline-info" onclick="clearEmergencyLog()">Clear Log</button>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>📈 Emergency Statistics:</h5>
+                        <div id="stats">
+                            <p>Total Clicks: <span id="clickCount">0</span></p>
+                            <p>Buttons Working: <span id="workingCount">0</span>/4</p>
+                            <p>Emergency Fixes Applied: <span id="emergencyFixes">0</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Test Area -->
+        <div class="card bg-transparent border-0 mt-4">
+            <div class="card-body">
+                <h3>📜 Scroll Test Area</h3>
+                <p>Scroll ke bawah untuk test tombol "Ke Atas" dengan emergency fix:</p>
+                <div style="height: 500px; background: rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                    <p class="text-center">Scroll area untuk test tombol "Ke Atas"<br><small>Scroll ke bawah lalu klik tombol "Ke Atas"</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        let clickCount = 0;
+        let workingCount = 0;
+        let emergencyFixes = 0;
+        const buttonTests = {
+            'trackingBtn': false,
+            'scanBtn': false,
+            'mulaiTrackingBtn': false,
+            'keAtasBtn': false
+        };
+        
+        function logEmergency(message, type = 'info') {
+            const log = document.getElementById('emergencyLog');
+            const timestamp = new Date().toLocaleTimeString();
+            const typeClass = type === 'success' ? 'text-success' : type === 'error' ? 'text-danger' : 'text-warning';
+            log.innerHTML += `<div class="${typeClass}">[${timestamp}] ${message}</div>`;
+            log.scrollTop = log.scrollHeight;
+        }
+        
+        function logClick(buttonName, status) {
+            clickCount++;
+            const log = document.getElementById('clickLog');
+            const statusClass = status === 'success' ? 'text-success' : 'text-warning';
+            log.innerHTML += `<div class="mb-1">✅ ${clickCount}. ${buttonName} - ${status.toUpperCase()}</div>`;
+            document.getElementById('clickCount').textContent = clickCount;
+            
+            logEmergency(`Button clicked: ${buttonName} - ${status}`, status === 'success' ? 'success' : 'error');
+            
+            if (status === 'success' && !buttonTests[buttonName]) {
+                buttonTests[buttonName] = true;
+                workingCount++;
+                document.getElementById('workingCount').textContent = workingCount;
+            }
+        }
+        
+        function runEmergencyFix() {
+            logEmergency('Running emergency button fix...', 'info');
+            const count = emergencyButtonFix();
+            emergencyFixes = count;
+            document.getElementById('emergencyFixes').textContent = count;
+            document.getElementById('fixStatus').textContent = `Fixed ${count} buttons`;
+            logEmergency(`Emergency fix applied to ${count} buttons`, 'success');
+        }
+        
+        function runEmergencyDebug() {
+            logEmergency('Running emergency debug...', 'info');
+            debugElementStates();
+            logEmergency('Debug information available in console (F12)', 'info');
+        }
+        
+        function testAllButtons() {
+            logEmergency('Testing all buttons...', 'info');
+            const buttons = ['trackingBtn', 'scanBtn', 'mulaiTrackingBtn', 'keAtasBtn'];
+            buttons.forEach(btnId => {
+                const btn = document.getElementById(btnId);
+                if (btn) {
+                    btn.click();
+                }
+            });
+        }
+        
+        function clearEmergencyLog() {
+            document.getElementById('emergencyLog').innerHTML = '';
+            document.getElementById('clickLog').innerHTML = '';
+            clickCount = 0;
+            workingCount = 0;
+            document.getElementById('clickCount').textContent = '0';
+            document.getElementById('workingCount').textContent = '0';
+            
+            // Reset button tests
+            Object.keys(buttonTests).forEach(key => {
+                buttonTests[key] = false;
+            });
+            
+            logEmergency('Emergency log cleared', 'info');
+        }
+        
+        // Auto-run emergency fixes on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            logEmergency('Emergency Button Test Page Loaded', 'info');
+            
+            // Run emergency fix immediately
+            setTimeout(() => {
+                const count = emergencyButtonFix();
+                emergencyFixes = count;
+                document.getElementById('emergencyFixes').textContent = count;
+                document.getElementById('fixStatus').textContent = `Emergency fix applied to ${count} buttons`;
+                logEmergency(`Emergency fix applied to ${count} buttons`, 'success');
+            }, 500);
+            
+            // Initialize specific buttons
+            setTimeout(() => {
+                initializeSpecificButtons();
+                logEmergency('Specific buttons initialized for emergency testing', 'success');
+            }, 1000);
+            
+            // Add emergency test-specific event listeners
+            const trackingBtn = document.getElementById('trackingBtn');
+            if (trackingBtn) {
+                trackingBtn.addEventListener('click', function(e) {
+                    logClick('Lacak Sekarang', 'success');
+                    document.getElementById('trackingStatus').textContent = 'EMERGENCY: Button clicked successfully!';
+                    document.getElementById('trackingStatus').className = 'status-working';
+                });
+            }
+            
+            const scanBtn = document.getElementById('scanBtn');
+            if (scanBtn) {
+                scanBtn.addEventListener('click', function(e) {
+                    logClick('Scan QR', 'success');
+                });
+            }
+            
+            const mulaiTrackingBtn = document.getElementById('mulaiTrackingBtn');
+            if (mulaiTrackingBtn) {
+                mulaiTrackingBtn.addEventListener('click', function(e) {
+                    logClick('Mulai Tracking', 'success');
+                    document.getElementById('ctaStatus').textContent = 'EMERGENCY: Button clicked successfully!';
+                    document.getElementById('ctaStatus').className = 'status-working';
+                });
+            }
+            
+            const keAtasBtn = document.getElementById('keAtasBtn');
+            if (keAtasBtn) {
+                keAtasBtn.addEventListener('click', function(e) {
+                    logClick('Ke Atas', 'success');
+                });
+            }
+            
+            logEmergency('Emergency test page fully initialized', 'success');
+        });
+        
+        // Make functions available globally
+        window.runEmergencyFix = runEmergencyFix;
+        window.runEmergencyDebug = runEmergencyDebug;
+        window.testAllButtons = testAllButtons;
+        window.clearEmergencyLog = clearEmergencyLog;
+    </script>
+</body>
+</html>

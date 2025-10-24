@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="El Move - Aplikasi pelacakan pengiriman online yang mudah dan cepat">
+    <meta name="keywords" content="tracking, shipment, pengiriman, kurir, resi">
+    <meta name="author" content="El Move">
+    <title>El Move - Lacak Pengiriman Anda</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-truck me-2"></i>El Move
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tracking.html">Tracking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section bg-gradient-primary text-white py-5 position-relative overflow-hidden">
+        <!-- Animated Background -->
+        <div class="hero-bg-animation">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+        </div>
+        
+        <div class="container position-relative">
+            <div class="row align-items-center min-vh-50">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="hero-badge mb-3" data-aos="fade-up" data-aos-delay="100">
+                        <span class="badge bg-white text-primary px-3 py-2">
+                            <i class="bi bi-lightning-charge me-2"></i>Real-time Tracking
+                        </span>
+                    </div>
+                    
+                    <h1 class="display-4 fw-bold mb-4 hero-title">
+                        <span class="text-gradient">Lacak Pengiriman</span><br>
+                        <span class="text-white">Anda dengan Mudah</span>
+                    </h1>
+                    
+                    <p class="lead mb-4 hero-subtitle">
+                        Pantau status pengiriman secara real-time dengan teknologi terdepan. 
+                        Dapatkan notifikasi instan dan estimasi waktu kedatangan yang akurat.
+                    </p>
+                    
+                    <!-- Enhanced Tracking Form -->
+                    <div class="tracking-form-container" data-aos="fade-up" data-aos-delay="200">
+                        <form class="tracking-form" id="trackingForm">
+                            <div class="mb-3">
+                                <label for="trackingNumber" class="form-label text-white">
+                                    <i class="bi bi-upc-scan me-2"></i>Nomor Resi
+                                </label>
+                                <input type="text" class="form-control form-control-lg" id="trackingNumber" 
+                                       placeholder="Masukkan nomor resi" aria-label="Nomor resi" required>
+                            </div>
+                            
+                            <!-- Search Suggestions -->
+                            <div id="searchSuggestions" class="search-suggestions"></div>
+                            
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                                <button class="btn btn-light btn-lg px-4 tracking-btn" type="button" id="trackingBtn" 
+                                        onclick="handleTrackingClick(event)" 
+                                        onmousedown="console.log('Mouse down on tracking button')"
+                                        onmouseup="console.log('Mouse up on tracking button')"
+                                        style="cursor: pointer !important; pointer-events: auto !important; z-index: 9999 !important;">
+                                    <i class="bi bi-search me-2"></i>Lacak Sekarang
+                                    <span class="btn-loading d-none">
+                                        <span class="spinner-border spinner-border-sm me-2"></span>Mencari...
+                                    </span>
+                                </button>
+                                
+                                <button class="btn btn-outline-light btn-lg" type="button" id="scanBtn"
+                                        onclick="handleScanClick(event)"
+                                        onmousedown="console.log('Mouse down on scan button')"
+                                        onmouseup="console.log('Mouse up on scan button')"
+                                        style="cursor: pointer !important; pointer-events: auto !important; z-index: 9999 !important;">
+                                    <i class="bi bi-camera me-2"></i>Scan QR
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <!-- Quick Access -->
+                        <div class="quick-access mt-4" data-aos="fade-up" data-aos-delay="300">
+                            <small class="text-white-50 mb-2 d-block">Akses Cepat:</small>
+                            <div class="btn-group btn-group-sm" role="group">
+                                <button class="btn btn-outline-light" onclick="quickTrack('TEST123')">TEST123</button>
+                                <button class="btn btn-outline-light" onclick="quickTrack('DEMO456')">DEMO456</button>
+                                <button class="btn btn-outline-light" onclick="quickTrack('AB123456789ID')">AB123456789ID</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-stats mt-5" data-aos="fade-up" data-aos-delay="400">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="stat-item">
+                                    <h3 class="fw-bold text-white">1M+</h3>
+                                    <small class="text-white-50">Paket Dilacak</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-item">
+                                    <h3 class="fw-bold text-white">99.9%</h3>
+                                    <small class="text-white-50">Akurasi</small>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-item">
+                                    <h3 class="fw-bold text-white">24/7</h3>
+                                    <small class="text-white-50">Monitoring</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 text-center" data-aos="fade-left">
+                    <div class="hero-illustration-container">
+                        <!-- Interactive Map -->
+                        <div class="interactive-map">
+                            <div class="map-container">
+                                <div class="route-line"></div>
+                                <div class="location-point start-point" data-tooltip="Jakarta">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                </div>
+                                <div class="location-point middle-point" data-tooltip="Bandung">
+                                    <i class="bi bi-building"></i>
+                                </div>
+                                <div class="location-point end-point" data-tooltip="Surabaya">
+                                    <i class="bi bi-house-fill"></i>
+                                </div>
+                                
+                                <!-- Moving Package -->
+                                <div class="moving-package">
+                                    <i class="bi bi-box-seam"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Live Status Cards -->
+                        <div class="live-status-cards">
+                            <div class="status-card" data-aos="zoom-in" data-aos-delay="500">
+                                <i class="bi bi-truck text-primary"></i>
+                                <span class="text-dark fw-semibold">Dalam Perjalanan</span>
+                            </div>
+                            <div class="status-card" data-aos="zoom-in" data-aos-delay="600">
+                                <i class="bi bi-clock text-warning"></i>
+                                <span class="text-dark fw-semibold">ETA: 2 Jam</span>
+                            </div>
+                            <div class="status-card" data-aos="zoom-in" data-aos-delay="700">
+                                <i class="bi bi-geo-alt text-info"></i>
+                                <span class="text-dark fw-semibold">Bandung</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Dashboard Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+                    <h2 class="display-5 fw-bold mb-3">Dashboard Live</h2>
+                    <p class="lead text-muted">Pantau aktivitas pengiriman secara real-time</p>
+                </div>
+            </div>
+            
+            <div class="row g-4 mb-5">
+                <!-- Live Statistics -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="dashboard-card card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="dashboard-icon mb-3">
+                                <i class="bi bi-truck text-primary fs-1"></i>
+                            </div>
+                            <h3 class="fw-bold text-primary counter" data-target="1247">0</h3>
+                            <p class="text-muted mb-0">Paket Aktif</p>
+                            <small class="text-success">
+                                <i class="bi bi-arrow-up"></i> +12% dari kemarin
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="dashboard-card card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="dashboard-icon mb-3">
+                                <i class="bi bi-clock-history text-warning fs-1"></i>
+                            </div>
+                            <h3 class="fw-bold text-warning counter" data-target="98">0</h3>
+                            <p class="text-muted mb-0">% On Time</p>
+                            <small class="text-success">
+                                <i class="bi bi-arrow-up"></i> +2% dari minggu lalu
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="dashboard-card card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="dashboard-icon mb-3">
+                                <i class="bi bi-geo-alt text-info fs-1"></i>
+                            </div>
+                            <h3 class="fw-bold text-info counter" data-target="156">0</h3>
+                            <p class="text-muted mb-0">Kota Terlayani</p>
+                            <small class="text-info">
+                                <i class="bi bi-plus"></i> 3 kota baru
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="dashboard-card card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="dashboard-icon mb-3">
+                                <i class="bi bi-people text-success fs-1"></i>
+                            </div>
+                            <h3 class="fw-bold text-success counter" data-target="45678">0</h3>
+                            <p class="text-muted mb-0">Pengguna Aktif</p>
+                            <small class="text-success">
+                                <i class="bi bi-arrow-up"></i> +8% bulan ini
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Live Tracking Map -->
+            <div class="row">
+                <div class="col-lg-8" data-aos="fade-right">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-transparent border-0">
+                            <h5 class="mb-0">
+                                <i class="bi bi-map me-2"></i>Live Tracking Map
+                            </h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="live-map-container">
+                                <div class="map-placeholder bg-gradient-primary text-white d-flex align-items-center justify-content-center" style="height: 300px;">
+                                    <div class="text-center">
+                                        <i class="bi bi-geo-alt-fill display-1 mb-3"></i>
+                                        <h4>Interactive Map</h4>
+                                        <p class="mb-0">Real-time package locations</p>
+                                        <div class="mt-3">
+                                            <span class="badge bg-white text-primary me-2">1247 Active</span>
+                                            <span class="badge bg-white text-warning me-2">23 Transit</span>
+                                            <span class="badge bg-white text-success">98 Delivered</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-left">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-transparent border-0">
+                            <h5 class="mb-0">
+                                <i class="bi bi-activity me-2"></i>Live Activity
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="activity-feed">
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="bi bi-truck text-primary"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p class="mb-1">Paket AB123456789ID</p>
+                                        <small class="text-muted">Tiba di hub Bandung</small>
+                                        <small class="text-muted d-block">2 menit yang lalu</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="bi bi-check-circle text-success"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p class="mb-1">Paket DEMO456</p>
+                                        <small class="text-muted">Berhasil dikirim</small>
+                                        <small class="text-muted d-block">5 menit yang lalu</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="bi bi-geo-alt text-info"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p class="mb-1">Paket TEST123</p>
+                                        <small class="text-muted">Keluar dari gudang</small>
+                                        <small class="text-muted d-block">8 menit yang lalu</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="bi bi-clock text-warning"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p class="mb-1">Paket CD987654321ID</p>
+                                        <small class="text-muted">Dalam perjalanan</small>
+                                        <small class="text-muted d-block">12 menit yang lalu</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center mb-5" data-aos="fade-up">
+                    <h2 class="display-5 fw-bold mb-3">Fitur Unggulan</h2>
+                    <p class="lead text-muted">Nikmati pengalaman tracking yang lengkap dan informatif</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-activity text-primary fs-1"></i>
+                            </div>
+                            <h5 class="card-title">Real-time Status</h5>
+                            <p class="card-text text-muted">Pantau status pengiriman secara real-time dengan update otomatis setiap saat.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-clock-history text-primary fs-1"></i>
+                            </div>
+                            <h5 class="card-title">Riwayat Perjalanan</h5>
+                            <p class="card-text text-muted">Lihat detail lengkap perjalanan paket dari awal hingga tujuan akhir.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-calendar-check text-primary fs-1"></i>
+                            </div>
+                            <h5 class="card-title">Estimasi Tiba</h5>
+                            <p class="card-text text-muted">Dapatkan estimasi waktu kedatangan yang akurat berdasarkan data kurir.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="bi bi-bell text-primary fs-1"></i>
+                            </div>
+                            <h5 class="card-title">Notifikasi</h5>
+                            <p class="card-text text-muted">Terima notifikasi otomatis untuk update status penting pengiriman Anda.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="alert alert-info" data-aos="fade-up">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <strong>Catatan:</strong> Data tracking yang ditampilkan bersifat dummy untuk keperluan demo. 
+                        Dalam implementasi nyata, data akan diambil dari sistem kurir yang sesungguhnya.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notification Center -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+                    <h2 class="display-5 fw-bold mb-3">Pusat Notifikasi</h2>
+                    <p class="lead text-muted">Dapatkan update real-time tentang pengiriman Anda</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="notification-card card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="notification-icon me-3">
+                                    <i class="bi bi-bell text-primary fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">Push Notifications</h5>
+                                    <small class="text-muted">Update instan ke device Anda</small>
+                                </div>
+                            </div>
+                            <p class="text-muted mb-3">Terima notifikasi langsung saat status pengiriman berubah.</p>
+                            <button class="btn btn-outline-primary btn-sm" onclick="requestNotificationPermission()">
+                                <i class="bi bi-bell me-2"></i>Aktifkan Notifikasi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="notification-card card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="notification-icon me-3">
+                                    <i class="bi bi-envelope text-success fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">Email Updates</h5>
+                                    <small class="text-muted">Laporan harian via email</small>
+                                </div>
+                            </div>
+                            <p class="text-muted mb-3">Dapatkan ringkasan status pengiriman setiap hari.</p>
+                            <button class="btn btn-outline-success btn-sm" onclick="subscribeEmailUpdates()">
+                                <i class="bi bi-envelope me-2"></i>Subscribe Email
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="notification-card card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="notification-icon me-3">
+                                    <i class="bi bi-whatsapp text-success fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">WhatsApp Bot</h5>
+                                    <small class="text-muted">Tracking via WhatsApp</small>
+                                </div>
+                            </div>
+                            <p class="text-muted mb-3">Lacak pengiriman langsung melalui WhatsApp.</p>
+                            <button class="btn btn-outline-success btn-sm" onclick="connectWhatsApp()">
+                                <i class="bi bi-whatsapp me-2"></i>Hubungkan WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Tools Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center" data-aos="fade-up">
+                    <h2 class="display-5 fw-bold mb-3">Tools Interaktif</h2>
+                    <p class="lead text-muted">Gunakan tools canggih untuk pengalaman tracking yang lebih baik</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="tool-card card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <h5 class="card-title mb-3">
+                                <i class="bi bi-calculator text-primary me-2"></i>Kalkulator Estimasi
+                            </h5>
+                            <p class="text-muted mb-4">Hitung estimasi waktu pengiriman berdasarkan jarak dan jenis layanan.</p>
+                            
+                            <form id="estimateForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Kota Asal</label>
+                                        <select class="form-select" id="originCity">
+                                            <option value="">Pilih kota asal</option>
+                                            <option value="jakarta">Jakarta</option>
+                                            <option value="bandung">Bandung</option>
+                                            <option value="surabaya">Surabaya</option>
+                                            <option value="medan">Medan</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Kota Tujuan</label>
+                                        <select class="form-select" id="destinationCity">
+                                            <option value="">Pilih kota tujuan</option>
+                                            <option value="jakarta">Jakarta</option>
+                                            <option value="bandung">Bandung</option>
+                                            <option value="surabaya">Surabaya</option>
+                                            <option value="medan">Medan</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Jenis Layanan</label>
+                                        <select class="form-select" id="serviceType">
+                                            <option value="regular">Regular (3-5 hari)</option>
+                                            <option value="express">Express (1-2 hari)</option>
+                                            <option value="same-day">Same Day</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary w-100">
+                                            <i class="bi bi-calculator me-2"></i>Hitung Estimasi
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                            
+                            <div id="estimateResult" class="mt-4" style="display: none;">
+                                <div class="alert alert-info">
+                                    <h6 class="mb-2">Estimasi Pengiriman:</h6>
+                                    <p class="mb-0" id="estimateText"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="tool-card card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <h5 class="card-title mb-3">
+                                <i class="bi bi-qr-code text-primary me-2"></i>Generator QR Code
+                            </h5>
+                            <p class="text-muted mb-4">Buat QR code untuk nomor resi Anda agar mudah dibagikan.</p>
+                            
+                            <form id="qrForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Nomor Resi</label>
+                                    <input type="text" class="form-control" id="qrTrackingNumber" placeholder="Masukkan nomor resi">
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 mb-3">
+                                    <i class="bi bi-qr-code me-2"></i>Generate QR Code
+                                </button>
+                            </form>
+                            
+                            <div id="qrResult" class="text-center" style="display: none;">
+                                <div class="qr-code-container mb-3">
+                                    <div id="qrCodeDisplay" class="qr-code-placeholder"></div>
+                                </div>
+                                <button class="btn btn-outline-primary btn-sm" onclick="downloadQRCode()">
+                                    <i class="bi bi-download me-2"></i>Download QR Code
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-primary text-white position-relative overflow-hidden">
+        <!-- Animated Background -->
+        <div class="cta-bg-animation">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+            </div>
+        </div>
+        
+        <div class="container position-relative">
+            <div class="row align-items-center">
+                <div class="col-lg-8" data-aos="fade-right">
+                    <h3 class="fw-bold mb-3">Siap Melacak Pengiriman Anda?</h3>
+                    <p class="lead mb-0">Mulai sekarang dan nikmati pengalaman tracking yang mudah dan informatif.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end" data-aos="fade-left">
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button class="btn btn-light btn-lg" id="mulaiTrackingBtn"
+                                onclick="handleMulaiTrackingClick(event)"
+                                onmousedown="console.log('Mouse down on mulai tracking button')"
+                                onmouseup="console.log('Mouse up on mulai tracking button')"
+                                style="cursor: pointer !important; pointer-events: auto !important; z-index: 9999 !important;">
+                            <i class="bi bi-search me-2"></i>Mulai Tracking
+                        </button>
+                        <button class="btn btn-outline-light btn-lg" id="keAtasBtn"
+                                onclick="handleKeAtasClick(event)"
+                                onmousedown="console.log('Mouse down on ke atas button')"
+                                onmouseup="console.log('Mouse up on ke atas button')"
+                                style="cursor: pointer !important; pointer-events: auto !important; z-index: 9999 !important;">
+                            <i class="bi bi-arrow-up me-2"></i>Ke Atas
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-truck me-2"></i>El Move
+                    </h5>
+                    <p class="text-muted">Aplikasi pelacakan pengiriman yang mudah, cepat, dan informatif untuk semua kebutuhan Anda.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-light me-3" aria-label="Facebook">
+                            <i class="bi bi-facebook fs-5"></i>
+                        </a>
+                        <a href="#" class="text-light me-3" aria-label="Twitter">
+                            <i class="bi bi-twitter fs-5"></i>
+                        </a>
+                        <a href="#" class="text-light me-3" aria-label="Instagram">
+                            <i class="bi bi-instagram fs-5"></i>
+                        </a>
+                        <a href="#" class="text-light" aria-label="LinkedIn">
+                            <i class="bi bi-linkedin fs-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-muted text-decoration-none">Home</a></li>
+                        <li><a href="tracking.html" class="text-muted text-decoration-none">Tracking</a></li>
+                        <li><a href="about.html" class="text-muted text-decoration-none">About</a></li>
+                        <li><a href="contact.html" class="text-muted text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Support</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted text-decoration-none">Help Center</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">FAQ</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Privacy Policy</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3">
+                    <h6 class="fw-bold mb-3">Contact Info</h6>
+                    <p class="text-muted mb-2">
+                        <i class="bi bi-envelope me-2"></i>support@elmove.com
+                    </p>
+                    <p class="text-muted mb-0">
+                        <i class="bi bi-telephone me-2"></i>+62 21 1234 5678
+                    </p>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-muted mb-0">&copy; 2024 El Move. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-muted mb-0">Made with sincerity for better tracking experience</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="trackingToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <i class="bi bi-check-circle-fill text-success me-2"></i>
+                <strong class="me-auto">Tracking</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                Nomor resi berhasil disalin ke clipboard!
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

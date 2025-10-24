@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Debug - El Move</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <style>
+        .debug-panel {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            width: 300px;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            z-index: 9999;
+            font-size: 12px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .debug-item {
+            margin-bottom: 8px;
+            padding: 5px;
+            border-radius: 4px;
+        }
+        .debug-item.clickable {
+            background: rgba(0,255,0,0.2);
+            border-left: 3px solid green;
+        }
+        .debug-item.not-clickable {
+            background: rgba(255,0,0,0.2);
+            border-left: 3px solid red;
+        }
+        .debug-item.unknown {
+            background: rgba(255,255,0,0.2);
+            border-left: 3px solid yellow;
+        }
+        .test-button {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .test-button:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="bg-gradient-primary text-white">
+    <div class="debug-panel">
+        <h6>🔍 Button Debug Panel</h6>
+        <div id="debugResults"></div>
+        <button class="btn btn-sm btn-primary" onclick="runDebug()">Refresh Debug</button>
+        <button class="btn btn-sm btn-success" onclick="fixAllButtons()">Fix All Buttons</button>
+    </div>
+
+    <div class="container py-5">
+        <h1 class="text-center mb-5">Button Debug Test - El Move</h1>
+        
+        <!-- Test All Button Types -->
+        <div class="row">
+            <div class="col-md-6">
+                <h3>Primary Buttons</h3>
+                <button class="btn btn-primary test-button" onclick="testClick('Primary Button')">Primary Button</button>
+                <button class="btn btn-light test-button" onclick="testClick('Light Button')">Light Button</button>
+                <button class="btn btn-outline-light test-button" onclick="testClick('Outline Light')">Outline Light</button>
+                
+                <h3 class="mt-4">Tracking Form Buttons</h3>
+                <button class="btn btn-light btn-lg px-4 tracking-btn test-button" onclick="testClick('Tracking Button')">
+                    <i class="bi bi-search me-2"></i>Lacak Sekarang
+                </button>
+                <button class="btn btn-outline-light btn-lg test-button" id="scanBtn" onclick="testClick('Scan QR')">
+                    <i class="bi bi-camera me-2"></i>Scan QR
+                </button>
+                
+                <h3 class="mt-4">Quick Access Buttons</h3>
+                <div class="quick-access">
+                    <button class="btn btn-outline-light btn-sm test-button" onclick="testClick('TEST123')">TEST123</button>
+                    <button class="btn btn-outline-light btn-sm test-button" onclick="testClick('DEMO456')">DEMO456</button>
+                    <button class="btn btn-outline-light btn-sm test-button" onclick="testClick('AB123456789ID')">AB123456789ID</button>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <h3>Dashboard Buttons</h3>
+                <button class="btn btn-primary test-button" onclick="testClick('Dashboard Button 1')">Dashboard 1</button>
+                <button class="btn btn-secondary test-button" onclick="testClick('Dashboard Button 2')">Dashboard 2</button>
+                
+                <h3 class="mt-4">Notification Buttons</h3>
+                <button class="btn btn-success test-button" onclick="testClick('Notification Button')">Notification</button>
+                <button class="btn btn-info test-button" onclick="testClick('Email Button')">Email</button>
+                <button class="btn btn-warning test-button" onclick="testClick('WhatsApp Button')">WhatsApp</button>
+                
+                <h3 class="mt-4">Tool Buttons</h3>
+                <button class="btn btn-dark test-button" onclick="testClick('Calculator Button')">Calculator</button>
+                <button class="btn btn-outline-primary test-button" onclick="testClick('QR Generator')">QR Generator</button>
+            </div>
+        </div>
+        
+        <!-- Test Results -->
+        <div class="mt-5">
+            <h3>Test Results</h3>
+            <div id="testResults" class="alert alert-info">
+                <p><strong>Click any button above to test functionality</strong></p>
+                <div id="clickLog"></div>
+            </div>
+        </div>
+        
+        <!-- CSS Override Test -->
+        <div class="mt-4">
+            <h3>CSS Override Test</h3>
+            <button class="btn btn-primary test-button" style="pointer-events: auto !important; cursor: pointer !important; z-index: 999 !important;" onclick="testClick('Override Button')">
+                CSS Override Button
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        
+        function testClick(buttonName) {
+            clickCount++;
+            const log = document.getElementById('clickLog');
+            log.innerHTML += `<div>✅ ${clickCount}. ${buttonName} - CLICKED SUCCESSFULLY</div>`;
+            console.log(`Button clicked: ${buttonName}`);
+        }
+        
+        function runDebug() {
+            const debugResults = document.getElementById('debugResults');
+            debugResults.innerHTML = '<h6>🔍 Analyzing Buttons...</h6>';
+            
+            const allButtons = document.querySelectorAll('button, .btn, a[role="button"], input[type="button"], input[type="submit"]');
+            let clickableCount = 0;
+            let notClickableCount = 0;
+            let unknownCount = 0;
+            
+            allButtons.forEach((btn, index) => {
+                const computedStyle = getComputedStyle(btn);
+                const pointerEvents = computedStyle.pointerEvents;
+                const cursor = computedStyle.cursor;
+                const zIndex = computedStyle.zIndex;
+                const display = computedStyle.display;
+                const visibility = computedStyle.visibility;
+                const opacity = computedStyle.opacity;
+                
+                let status = 'unknown';
+                let statusClass = 'unknown';
+                let issues = [];
+                
+                // Check for issues
+                if (pointerEvents === 'none') {
+                    issues.push('pointer-events: none');
+                    status = 'not-clickable';
+                    statusClass = 'not-clickable';
+                }
+                if (cursor === 'not-allowed') {
+                    issues.push('cursor: not-allowed');
+                    status = 'not-clickable';
+                    statusClass = 'not-clickable';
+                }
+                if (display === 'none') {
+                    issues.push('display: none');
+                    status = 'not-clickable';
+                    statusClass = 'not-clickable';
+                }
+                if (visibility === 'hidden') {
+                    issues.push('visibility: hidden');
+                    status = 'not-clickable';
+                    statusClass = 'not-clickable';
+                }
+                if (opacity === '0') {
+                    issues.push('opacity: 0');
+                    status = 'not-clickable';
+                    statusClass = 'not-clickable';
+                }
+                
+                if (issues.length === 0) {
+                    status = 'clickable';
+                    statusClass = 'clickable';
+                    clickableCount++;
+                } else {
+                    notClickableCount++;
+                }
+                
+                const buttonText = btn.textContent.trim().substring(0, 20) || btn.className || `Button ${index}`;
+                
+                debugResults.innerHTML += `
+                    <div class="debug-item ${statusClass}">
+                        <strong>${buttonText}</strong><br>
+                        Status: ${status}<br>
+                        ${issues.length > 0 ? 'Issues: ' + issues.join(', ') : 'OK'}<br>
+                        <small>PE: ${pointerEvents}, Cursor: ${cursor}, Z: ${zIndex}</small>
+                    </div>
+                `;
+            });
+            
+            debugResults.innerHTML += `
+                <div class="mt-3">
+                    <strong>Summary:</strong><br>
+                    ✅ Clickable: ${clickableCount}<br>
+                    ❌ Not Clickable: ${notClickableCount}<br>
+                    ❓ Unknown: ${unknownCount}<br>
+                    Total: ${allButtons.length}
+                </div>
+            `;
+        }
+        
+        function fixAllButtons() {
+            const allButtons = document.querySelectorAll('button, .btn, a[role="button"], input[type="button"], input[type="submit"]');
+            
+            allButtons.forEach(btn => {
+                // Force fix all button properties
+                btn.style.pointerEvents = 'auto';
+                btn.style.cursor = 'pointer';
+                btn.style.zIndex = '999';
+                btn.style.position = 'relative';
+                
+                // Remove any disabled attributes
+                btn.removeAttribute('disabled');
+                btn.disabled = false;
+                
+                // Add click event if not present
+                if (!btn.onclick && !btn.hasAttribute('data-bs-toggle')) {
+                    btn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        testClick('Fixed Button: ' + this.textContent.trim().substring(0, 20));
+                    });
+                }
+            });
+            
+            console.log(`Fixed ${allButtons.length} buttons`);
+            alert(`Fixed ${allButtons.length} buttons! Try clicking them now.`);
+            
+            // Re-run debug
+            setTimeout(runDebug, 500);
+        }
+        
+        // Auto-run debug on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(runDebug, 1000);
+        });
+    </script>
+</body>
+</html>

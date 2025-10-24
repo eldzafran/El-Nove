@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Tracking - El Move</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .test-form { margin: 20px 0; }
+        .test-form input { padding: 10px; margin: 5px; width: 200px; }
+        .test-form button { padding: 10px 20px; background: #1a57db; color: white; border: none; cursor: pointer; }
+        .test-form button:hover { background: #0d47a1; }
+        .demo-numbers { background: #f8f9fa; padding: 20px; margin: 20px 0; border-radius: 8px; }
+        .demo-numbers h3 { margin-top: 0; }
+        .demo-numbers button { margin: 5px; padding: 8px 15px; background: #28a745; color: white; border: none; cursor: pointer; border-radius: 4px; }
+        .demo-numbers button:hover { background: #218838; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Tracking - El Move</h1>
+    
+    <div class="test-form">
+        <h3>Manual Test</h3>
+        <input type="text" id="trackingInput" placeholder="Masukkan nomor resi" value="TEST123">
+        <button onclick="testTracking()">Test Tracking</button>
+    </div>
+    
+    <div class="demo-numbers">
+        <h3>📦 Nomor Resi Demo</h3>
+        <p>Klik salah satu nomor resi di bawah untuk test tracking:</p>
+        <button onclick="testTrackingNumber('TEST123')">TEST123</button>
+        <button onclick="testTrackingNumber('DEMO456')">DEMO456</button>
+        <button onclick="testTrackingNumber('AB123456789ID')">AB123456789ID</button>
+        <button onclick="testTrackingNumber('CD987654321ID')">CD987654321ID</button>
+        <button onclick="testTrackingNumber('EF456789123ID')">EF456789123ID</button>
+    </div>
+    
+    <div class="test-form">
+        <h3>🔗 Direct Link Test</h3>
+        <p>Test dengan membuka link langsung:</p>
+        <a href="tracking.html?resi=TEST123" target="_blank">tracking.html?resi=TEST123</a><br>
+        <a href="tracking.html?resi=DEMO456" target="_blank">tracking.html?resi=DEMO456</a><br>
+        <a href="tracking.html?resi=AB123456789ID" target="_blank">tracking.html?resi=AB123456789ID</a>
+    </div>
+    
+    <div class="test-form">
+        <h3>📊 Console Log</h3>
+        <p>Buka Developer Tools (F12) dan lihat Console untuk debug info.</p>
+        <button onclick="testDataLoad()">Test Load Data</button>
+        <button onclick="clearConsole()">Clear Console</button>
+    </div>
+
+    <script>
+        function testTracking() {
+            const trackingNumber = document.getElementById('trackingInput').value.trim();
+            if (trackingNumber) {
+                window.location.href = `tracking.html?resi=${encodeURIComponent(trackingNumber)}`;
+            } else {
+                alert('Masukkan nomor resi terlebih dahulu!');
+            }
+        }
+        
+        function testTrackingNumber(trackingNumber) {
+            console.log('Testing tracking number:', trackingNumber);
+            window.location.href = `tracking.html?resi=${encodeURIComponent(trackingNumber)}`;
+        }
+        
+        async function testDataLoad() {
+            try {
+                console.log('Testing data load...');
+                const response = await fetch('./assets/data/shipments.json');
+                console.log('Response status:', response.status);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Data loaded successfully:', data.length, 'shipments');
+                    console.log('Available tracking numbers:', data.map(s => s.tracking_number));
+                } else {
+                    console.error('Failed to load data:', response.status);
+                }
+            } catch (error) {
+                console.error('Error loading data:', error);
+            }
+        }
+        
+        function clearConsole() {
+            console.clear();
+            console.log('Console cleared. Ready for testing.');
+        }
+        
+        // Auto-test on load
+        window.addEventListener('load', function() {
+        console.log('🧪 El Move Test Page Loaded (Light Mode Only)');
+        console.log('Available test tracking numbers: TEST123, DEMO456, AB123456789ID, CD987654321ID, EF456789123ID');
+            testDataLoad();
+        });
+    </script>
+</body>
+</html>
